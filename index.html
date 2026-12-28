@@ -6,40 +6,44 @@
   <title>Molly's Mock Revision Hub — Jan 2027</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #273549;
-      --text: #f1f5f9;
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1b2844;
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --border: #334155;
+      --border: #2a3a5c;
       --accent: #38bdf8;
       --accent-2: #818cf8;
       --green: #22c55e;
       --amber: #f59e0b;
       --red: #ef4444;
+      --purple: #a855f7;
       --gold: #facc15;
-      --radius: 14px;
+      --radius: 16px;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 0%, rgba(129, 140, 248, 0.08), transparent 40%),
+        var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 60px;
+      padding-bottom: 64px;
     }
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(15, 23, 42, 0.94);
-      backdrop-filter: blur(10px);
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 18px;
     }
     .header-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -47,27 +51,31 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand h1 { font-size: 1.15rem; margin: 0; letter-spacing: -0.01em; }
+    .brand h1 {
+      font-size: 1.2rem;
+      margin: 0;
+      background: linear-gradient(90deg, #f8fafc, #7dd3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
     .brand span { font-size: 0.78rem; color: var(--muted); display: block; }
     .stats-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .pill {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      cursor: default;
     }
     .pill.clickable { cursor: pointer; }
     .pill.clickable:hover { border-color: var(--accent); }
-    .pill.gold { color: var(--gold); border-color: rgba(250, 204, 21, 0.35); }
-    .pill.green { color: var(--green); border-color: rgba(34, 197, 94, 0.35); }
-    .pill.accent { color: var(--accent); border-color: rgba(56, 189, 248, 0.35); }
+    .pill.gold { color: var(--gold); border-color: rgba(250, 204, 21, 0.45); background: rgba(250, 204, 21, 0.08); }
+    .pill.green { color: #86efac; border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.08); }
+    .pill.accent { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.08); }
     .actions { display: flex; gap: 6px; flex-wrap: wrap; }
     button {
       font: inherit;
@@ -76,30 +84,29 @@
       background: var(--surface-2);
       color: var(--text);
       padding: 7px 12px;
-      border-radius: 9px;
+      border-radius: 10px;
       font-size: 0.82rem;
       font-weight: 600;
       transition: 0.15s ease;
     }
-    button:hover { border-color: var(--accent); }
+    button:hover { border-color: var(--accent); transform: translateY(-1px); }
     button.primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #0b1120;
       border: none;
     }
-    button.primary:hover { opacity: 0.92; }
     button.success {
-      background: rgba(34, 197, 94, 0.18);
-      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.2);
+      border-color: rgba(34, 197, 94, 0.55);
       color: #86efac;
     }
     button.danger {
-      background: rgba(239, 68, 68, 0.15);
-      border-color: rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
       color: #fca5a5;
     }
-    button.small { padding: 4px 9px; font-size: 0.76rem; border-radius: 7px; }
-    main { max-width: 1120px; margin: 18px auto 0; padding: 0 18px; }
+    button.small { padding: 5px 10px; font-size: 0.76rem; border-radius: 8px; }
+    main { max-width: 1140px; margin: 20px auto 0; padding: 0 18px; }
     nav.tabs {
       display: flex;
       gap: 8px;
@@ -107,8 +114,8 @@
       margin-bottom: 18px;
     }
     nav.tabs button {
-      padding: 9px 16px;
-      border-radius: 11px;
+      padding: 10px 18px;
+      border-radius: 12px;
       background: var(--surface);
       color: var(--muted);
     }
@@ -116,6 +123,7 @@
       background: var(--surface-2);
       color: var(--text);
       border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
     }
     .panel { display: none; }
     .panel.active { display: block; }
@@ -123,9 +131,56 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 18px;
       margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
     }
+    .day-pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .day-pill {
+      white-space: nowrap;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .day-pill.exam-day {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.1);
+      color: #fde68a;
+    }
+    .day-pill.tutor-day {
+      border-color: rgba(168, 85, 247, 0.55);
+    }
+    .day-pill.active {
+      border-color: var(--accent);
+      color: var(--text);
+      background: var(--surface-2);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .day-pill.all-done {
+      border-color: rgba(34, 197, 94, 0.6);
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot.exam { background: var(--amber); }
+    .dot.tutor { background: var(--purple); }
     .day-header {
       display: flex;
       flex-wrap: wrap;
@@ -134,65 +189,90 @@
       gap: 10px;
       margin-bottom: 10px;
     }
-    .day-title { font-size: 1.05rem; font-weight: 700; margin: 0; }
+    .day-title { font-size: 1.2rem; font-weight: 800; margin: 0; }
     .badge {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
     }
-    .badge.full { background: rgba(56, 189, 248, 0.16); color: var(--accent); }
-    .badge.exam { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
-    .badge.tutor { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
-    .badge.done { background: rgba(34, 197, 94, 0.18); color: #86efac; }
-    .badge.exclude { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .badge.full { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .badge.exam { background: rgba(245, 158, 11, 0.22); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .badge.tutor { background: rgba(168, 85, 247, 0.24); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.45); }
+    .badge.done { background: rgba(34, 197, 94, 0.22); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
+    .exam-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(239, 68, 68, 0.1));
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 10px 0;
+    }
+    .exam-banner-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fcd34d;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .exam-chip {
+      display: inline-block;
+      background: rgba(11, 17, 32, 0.65);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fef3c7;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin: 3px 6px 3px 0;
+    }
     .rest-banner {
       background: rgba(56, 189, 248, 0.1);
-      border: 1px dashed rgba(56, 189, 248, 0.45);
+      border: 1px dashed rgba(56, 189, 248, 0.5);
       border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.84rem;
+      padding: 9px 14px;
+      font-size: 0.85rem;
       color: #bae6fd;
-      margin: 8px 0 12px;
+      margin: 10px 0 14px;
+      font-weight: 500;
     }
-    .exam-strip {
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.84rem;
-      color: #fde68a;
-      margin-bottom: 10px;
-    }
-    .session-grid { display: grid; gap: 10px; }
+    .session-grid { display: grid; gap: 12px; margin-top: 12px; }
     .session-card {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 12px 14px;
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
+    .session-card.sub-geo { border-left-color: #10b981; }
+    .session-card.sub-maths { border-left-color: #38bdf8; }
+    .session-card.sub-hist { border-left-color: #f59e0b; }
+    .session-card.sub-eng { border-left-color: #f472b6; }
+    .session-card.sub-sci { border-left-color: #a855f7; }
+    .session-card.sub-drama { border-left-color: #fb7185; }
     .session-card.completed {
-      border-color: rgba(34, 197, 94, 0.5);
-      background: rgba(34, 197, 94, 0.06);
+      border-color: rgba(34, 197, 94, 0.55);
+      border-left-color: var(--green);
+      background: rgba(34, 197, 94, 0.08);
     }
-    .session-meta { font-size: 0.78rem; color: var(--muted); }
-    .session-subject { font-weight: 700; font-size: 0.96rem; margin: 2px 0; }
-    .session-focus { font-size: 0.84rem; color: #cbd5e1; }
+    .session-meta { font-size: 0.79rem; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .session-subject { font-weight: 800; font-size: 1rem; margin: 3px 0; }
+    .session-focus { font-size: 0.85rem; color: #cbd5e1; }
     .session-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .progress-wrap {
       background: var(--bg);
       border-radius: 999px;
-      height: 8px;
+      height: 10px;
       overflow: hidden;
-      margin: 8px 0 4px;
+      margin: 8px 0 6px;
       border: 1px solid var(--border);
     }
     .progress-bar {
@@ -200,31 +280,17 @@
       background: linear-gradient(90deg, var(--accent), var(--green));
       transition: width 0.25s ease;
     }
-    .day-pills {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
-    }
-    .day-pill {
-      white-space: nowrap;
-      padding: 6px 11px;
-      border-radius: 9px;
-      font-size: 0.78rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .day-pill.active { border-color: var(--accent); color: var(--text); background: var(--surface-2); }
-    .day-pill.all-done { border-color: rgba(34, 197, 94, 0.5); color: #86efac; }
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 12px;
     }
-    .exam-card h4 { margin: 4px 0; font-size: 0.98rem; }
-    .exam-card p { margin: 2px 0; font-size: 0.82rem; color: var(--muted); }
+    .exam-card {
+      border-left: 5px solid var(--amber);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.06), var(--surface));
+    }
+    .exam-card h4 { margin: 8px 0 4px; font-size: 1rem; }
+    .exam-card p { margin: 2px 0; font-size: 0.83rem; color: var(--muted); }
     .subject-filter { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
     .topic-row {
       display: flex;
@@ -232,46 +298,46 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 10px;
+      padding: 9px 12px;
       border-bottom: 1px solid var(--border);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
     }
     .topic-row:last-child { border-bottom: none; }
-    .rag-btns { display: flex; gap: 4px; }
+    .rag-btns { display: flex; gap: 5px; }
     .rag-btn {
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 0.74rem;
       font-weight: 700;
-      opacity: 0.45;
+      opacity: 0.42;
       border: 1px solid var(--border);
       background: var(--bg);
     }
     .rag-btn.selected { opacity: 1; }
-    .rag-btn.r.selected { background: rgba(239, 68, 68, 0.25); border-color: var(--red); color: #fca5a5; }
-    .rag-btn.a.selected { background: rgba(245, 158, 11, 0.25); border-color: var(--amber); color: #fcd34d; }
-    .rag-btn.g.selected { background: rgba(34, 197, 94, 0.25); border-color: var(--green); color: #86efac; }
+    .rag-btn.r.selected { background: rgba(239, 68, 68, 0.28); border-color: var(--red); color: #fca5a5; }
+    .rag-btn.a.selected { background: rgba(245, 158, 11, 0.28); border-color: var(--amber); color: #fcd34d; }
+    .rag-btn.g.selected { background: rgba(34, 197, 94, 0.28); border-color: var(--green); color: #86efac; }
     .tip-box {
-      background: rgba(56, 189, 248, 0.08);
+      background: rgba(56, 189, 248, 0.1);
       border-left: 4px solid var(--accent);
       border-radius: 8px;
-      padding: 10px 14px;
+      padding: 11px 14px;
       margin-bottom: 12px;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
     }
     .warn-box {
-      background: rgba(239, 68, 68, 0.1);
+      background: rgba(239, 68, 68, 0.12);
       border-left: 4px solid var(--red);
       border-radius: 8px;
-      padding: 10px 14px;
+      padding: 11px 14px;
       margin-bottom: 12px;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: #fecaca;
     }
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.8);
+      background: rgba(2, 6, 23, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
@@ -282,17 +348,17 @@
     .modal {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       max-width: 460px;
       width: 100%;
-      padding: 20px;
+      padding: 22px;
       text-align: center;
     }
     .timer-display {
-      font-size: 3.4rem;
+      font-size: 3.5rem;
       font-weight: 800;
       letter-spacing: 0.04em;
-      margin: 12px 0;
+      margin: 14px 0;
       font-variant-numeric: tabular-nums;
       color: var(--accent);
     }
@@ -301,7 +367,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 10px 0;
+      padding: 11px 0;
       border-bottom: 1px solid var(--border);
     }
     .reward-row:last-child { border-bottom: none; }
@@ -309,10 +375,10 @@
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 7px 10px;
-      border-radius: 8px;
+      padding: 8px 11px;
+      border-radius: 9px;
       font: inherit;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
     }
     .confetti {
       position: fixed;
@@ -334,10 +400,8 @@
 <header>
   <div class="header-inner">
     <div class="brand">
-      <div>
-        <h1>Molly's Mock Revision Hub</h1>
-        <span>2h Focused Blocks (50m Learn • 20m Break • 50m Practice) • Auto-saved locally</span>
-      </div>
+      <h1>Molly's Mock Revision Hub</h1>
+      <span>2h Focused Blocks (50m Learn • 20m Break • 50m Practice) • Auto-saved locally</span>
     </div>
     <div class="stats-bar">
       <div class="pill gold clickable" onclick="openModal('coinsModal')" title="How coins work">
@@ -357,33 +421,29 @@
 <main>
   <nav class="tabs">
     <button class="active" onclick="switchTab('plan', this)">Daily Plan</button>
-    <button onclick="switchTab('exams', this)">Exam Timetable (15)</button>
+    <button onclick="switchTab('exams', this)">Exam Timetable (16)</button>
     <button onclick="switchTab('checklists', this)">Topic Checklists</button>
     <button onclick="switchTab('shop', this)">Reward Shop</button>
   </nav>
 
-  <!-- DAILY PLAN -->
   <section id="tab-plan" class="panel active">
     <div class="day-pills" id="dayPills"></div>
     <div id="dayContainer"></div>
   </section>
 
-  <!-- EXAMS -->
   <section id="tab-exams" class="panel">
     <div class="card">
       <h3 style="margin-top:0">Year 11 Mock Exam Timetable — January 2027</h3>
-      <p class="muted" style="margin:0">Morning-exam-only days cap revision at 4h (2 × 2h blocks, after a 3-hour post-exam rest). Double-exam days cap at 2h (1 × 2h block, after rest).</p>
+      <p class="muted" style="margin:0">Morning-exam-only days cap revision at <strong>4h</strong> (2 × 2h blocks, after a 3-hour post-exam rest). Double-exam days cap at <strong>2h</strong> (1 × 2h block, after rest).</p>
     </div>
     <div class="grid-2" id="examGrid"></div>
   </section>
 
-  <!-- CHECKLISTS -->
   <section id="tab-checklists" class="panel">
     <div class="subject-filter" id="subjectFilter"></div>
     <div id="checklistContainer"></div>
   </section>
 
-  <!-- REWARD SHOP -->
   <section id="tab-shop" class="panel">
     <div class="card">
       <h3 style="margin-top:0">Reward Shop (10p per coin)</h3>
@@ -398,7 +458,6 @@
   </section>
 </main>
 
-<!-- FOCUS TIMER MODAL -->
 <div class="modal-backdrop" id="timerModal">
   <div class="modal">
     <span class="badge full" id="timerPhaseBadge">Part 1: Learn</span>
@@ -417,12 +476,11 @@
   </div>
 </div>
 
-<!-- HOW COINS WORK MODAL -->
 <div class="modal-backdrop" id="coinsModal">
   <div class="modal" style="text-align:left;">
     <h3 style="margin-top:0">How Coins Work (1 coin = 10p)</h3>
     <ul style="padding-left:18px; font-size:0.9rem; line-height:1.7;">
-      <li><strong>2-Hour Revision Block:</strong> +20 coins (+10 coins for Part 1, +10 coins for Part 2)</li>
+      <li><strong>2-Hour Revision Block:</strong> +20 coins (+10 for Part 1, +10 for Part 2)</li>
       <li><strong>1-Hour Science Tutor Lesson:</strong> +10 coins</li>
       <li><strong>Full Day Bonus:</strong> +20 coins when every session on a day is complete</li>
       <li><strong>Green Topic Bonus:</strong> +5 coins the first time a checklist topic turns Green</li>
@@ -457,233 +515,121 @@ const EXAMS = [
 ];
 
 const SCHEDULE = [
-  {
-    id: '2026-12-28', label: 'Mon 28 Dec', mode: 'Lighter Day (3 sessions)',
-    examsToday: [], restBanner: '',
-    sessions: [
-      { id: 'd28-1', time: '10:30–11:30', subject: 'Science Tutor', focus: '1-hour live tutor lesson', type: 'tutor' },
-      { id: 'd28-2', time: '12:00–14:00', subject: 'Geography P1', focus: 'The Living World + Coastal Landscapes notes & 6-mark practice', type: 'block' },
-      { id: 'd28-3', time: '14:30–16:30', subject: 'English Language P1', focus: 'Reading comprehension & timed writing plan', type: 'block' }
-    ]
-  },
-  {
-    id: '2026-12-29', label: 'Tue 29 Dec', mode: 'Full Day (4 × 2h)',
-    examsToday: [], restBanner: '',
-    sessions: [
-      { id: 'd29-1', time: '10:30–12:30', subject: 'Maths P1', focus: 'Number, Fractions, Decimals & Percentages', type: 'block' },
-      { id: 'd29-2', time: '13:00–15:00', subject: 'History P1 (Germany)', focus: 'Q2 Two Effects: Weimar, Versailles & Hyperinflation', type: 'block' },
-      { id: 'd29-3', time: '15:15–17:15', subject: 'Biology P1', focus: 'Key topics recall & past paper questions', type: 'block' },
-      { id: 'd29-4', time: '17:30–19:30', subject: 'Geography P1', focus: 'River Landscapes & case study detail', type: 'block' }
-    ]
-  },
-  {
-    id: '2026-12-30', label: 'Wed 30 Dec', mode: 'Full Day (4 × 2h)',
-    examsToday: [], restBanner: '',
-    sessions: [
-      { id: 'd30-1', time: '10:30–12:30', subject: 'Chemistry P1', focus: 'Core concepts review + calculation practice', type: 'block' },
-      { id: 'd30-2', time: '13:00–15:00', subject: 'English Literature P1', focus: 'Key quotes, themes & essay structure', type: 'block' },
-      { id: 'd30-3', time: '15:15–17:15', subject: 'Maths P1', focus: 'Ratio, Proportion & Algebra foundations', type: 'block' },
-      { id: 'd30-4', time: '17:30–19:30', subject: 'Drama', focus: 'Set text & live theatre evaluation notes', type: 'block' }
-    ]
-  },
-  {
-    id: '2026-12-31', label: 'Thu 31 Dec', mode: 'Full Day (4 × 2h)',
-    examsToday: [], restBanner: '',
-    sessions: [
-      { id: 'd31-1', time: '10:30–12:30', subject: 'Physics P1', focus: 'Formulas, units & worked exam questions', type: 'block' },
-      { id: 'd31-2', time: '13:00–15:00', subject: 'History P2 (Cold War)', focus: 'Reasons for Cold War + Berlin Airlift (no Détente)', type: 'block' },
-      { id: 'd31-3', time: '15:15–17:15', subject: 'Geography P2', focus: 'Urban Issues & Challenges (9-mark practice)', type: 'block' },
-      { id: 'd31-4', time: '17:30–19:30', subject: 'English Language P1', focus: 'Language analysis & structure questions', type: 'block' }
-    ]
-  },
-  {
-    id: '2027-01-01', label: 'Fri 1 Jan', mode: 'Full Day (4 × 2h)',
-    examsToday: [], restBanner: '',
-    sessions: [
-      { id: 'd01-1', time: '10:30–12:30', subject: 'Maths P1', focus: 'Equations, Linear Graphs & Sequences', type: 'block' },
-      { id: 'd01-2', time: '13:00–15:00', subject: 'Biology P1', focus: 'Weak-topic traffic-light blitz + exam Qs', type: 'block' },
-      { id: 'd01-3', time: '15:15–17:15', subject: 'History P1 (Germany)', focus: 'Q3 16-mark essays: Hitler Chancellor & Dictatorship', type: 'block' },
-      { id: 'd01-4', time: '17:30–19:30', subject: 'Geography P1', focus: 'Timed short-tariff questions + Living World 9-mark', type: 'block' }
-    ]
-  },
-  {
-    id: '2027-01-02', label: 'Sat 2 Jan', mode: 'Full Day (4 × 2h)',
-    examsToday: [], restBanner: '',
-    sessions: [
-      { id: 'd02-1', time: '10:30–12:30', subject: 'Chemistry P1', focus: 'Past paper Qs & weak-topic review', type: 'block' },
-      { id: 'd02-2', time: '13:00–15:00', subject: 'English Literature P1', focus: 'Timed essay plan + quote recall', type: 'block' },
-      { id: 'd02-3', time: '15:15–17:15', subject: 'Physics P1', focus: 'Graph/calculation practice & exam technique', type: 'block' },
-      { id: 'd02-4', time: '17:30–19:30', subject: 'Geography P2', focus: 'Changing Economic World & Water (skip Food/Energy)', type: 'block' }
-    ]
-  },
-  {
-    id: '2027-01-03', label: 'Sun 3 Jan', mode: 'Full Day (4 × 2h)',
-    examsToday: [], restBanner: '',
-    sessions: [
-      { id: 'd03-1', time: '10:30–12:30', subject: 'Maths P1', focus: 'Angles, Polygons, Pythagoras & Trig', type: 'block' },
-      { id: 'd03-2', time: '13:00–15:00', subject: 'Drama', focus: 'Past paper timed response practice', type: 'block' },
-      { id: 'd03-3', time: '15:15–17:15', subject: 'History P2 (Cold War)', focus: '1950s & 1960s Crises: Hungary, Berlin, Cuba, Prague', type: 'block' },
-      { id: 'd03-4', time: '17:30–19:30', subject: 'English Language P1', focus: 'Full timed paper walkthrough', type: 'block' }
-    ]
-  },
-  {
-    id: '2027-01-04', label: 'Mon 4 Jan', mode: 'Full Day (4 × 2h)',
-    examsToday: [], restBanner: '',
-    sessions: [
-      { id: 'd04-1', time: '10:30–12:30', subject: 'Geography P1', focus: 'Case studies drill + avoid Q5 Glaciation reminder', type: 'block' },
-      { id: 'd04-2', time: '13:00–15:00', subject: 'Maths P1', focus: 'Area, Volume, Transformations & Probability', type: 'block' },
-      { id: 'd04-3', time: '15:15–17:15', subject: 'Biology P1', focus: 'Final consolidation before Friday mock', type: 'block' },
-      { id: 'd04-4', time: '17:30–19:30', subject: 'English Language P1', focus: 'Timed writing section polish', type: 'block' }
-    ]
-  },
-  {
-    id: '2027-01-05', label: 'Tue 5 Jan', mode: 'Pre-Exam Day + Tutor',
-    examsToday: [], restBanner: 'Target tomorrow: Wed 6 Jan — English Language P1 & Geography P1',
-    sessions: [
-      { id: 'd05-1', time: '11:00–12:00', subject: 'Science Tutor', focus: '1-hour live tutor lesson', type: 'tutor' },
-      { id: 'd05-2', time: '12:30–14:30', subject: 'English Language P1', focus: 'Night-before prep: timing, checklists & quick practice', type: 'block' },
-      { id: 'd05-3', time: '15:00–17:00', subject: 'Geography P1', focus: 'Night-before prep: case studies & Top Tips review', type: 'block' }
-    ]
-  },
-  {
-    id: '2027-01-06', label: 'Wed 6 Jan', mode: 'Double Exam (2h cap)',
-    examsToday: ['09:15–11:08 English Language P1 (ICT2)', '13:30–14:45 Geography P1 (ICT1)'],
-    restBanner: '3-hour post-exam rest: 14:45 → 17:45 before starting evening prep.',
-    sessions: [
-      { id: 'd06-1', time: '17:45–19:45', subject: 'Maths P1', focus: 'Night-before prep for Thu 7 Jan Maths P1', type: 'block' }
-    ]
-  },
-  {
-    id: '2027-01-07', label: 'Thu 7 Jan', mode: 'Morning Exam (4h cap)',
-    examsToday: ['09:15–11:45 Maths P1 (MB33)'],
-    restBanner: '3-hour post-exam rest: 11:45 → 14:45 before starting afternoon prep.',
-    sessions: [
-      { id: 'd07-1', time: '14:45–16:45', subject: 'Biology P1', focus: 'Prep for Fri 8 Jan morning exam', type: 'block' },
-      { id: 'd07-2', time: '18:00–20:00', subject: 'Drama', focus: 'Prep for Fri 8 Jan afternoon exam', type: 'block' }
-    ]
-  },
-  {
-    id: '2027-01-08', label: 'Fri 8 Jan', mode: 'Double Exam (2h cap)',
-    examsToday: ['09:15–10:49 Biology P1 (MB32)', '13:30–15:23 Drama (ICT1)'],
-    restBanner: '3-hour post-exam rest: 15:23 → 18:25. Light prep only.',
-    sessions: [
-      { id: 'd08-1', time: '18:25–20:25', subject: 'Chemistry P1', focus: 'Light kick-off for Mon 11 Jan', type: 'block' }
-    ]
-  },
-  {
-    id: '2027-01-09', label: 'Sat 9 Jan', mode: 'Weekend Full Day (4 × 2h)',
-    examsToday: [], restBanner: '',
-    sessions: [
-      { id: 'd09-1', time: '10:30–12:30', subject: 'Chemistry P1', focus: 'Core topics + past paper practice', type: 'block' },
-      { id: 'd09-2', time: '13:00–15:00', subject: 'English Literature P1', focus: 'Essay plans & quotes for Tue 12 Jan', type: 'block' },
-      { id: 'd09-3', time: '15:15–17:15', subject: 'History P1 (Germany)', focus: 'Q1/Q2/Q3 past question drills', type: 'block' },
-      { id: 'd09-4', time: '17:30–19:30', subject: 'Physics P1', focus: 'Formulas & exam questions for Wed 13 Jan', type: 'block' }
-    ]
-  },
-  {
-    id: '2027-01-10', label: 'Sun 10 Jan', mode: 'Weekend Full Day (4 × 2h)',
-    examsToday: [], restBanner: '',
-    sessions: [
-      { id: 'd10-1', time: '10:30–12:30', subject: 'Chemistry P1', focus: 'Final consolidation for Mon 11 Jan', type: 'block' },
-      { id: 'd10-2', time: '13:00–15:00', subject: 'English Literature P1', focus: 'Timed paragraph practice', type: 'block' },
-      { id: 'd10-3', time: '15:15–17:15', subject: 'History P1 (Germany)', focus: '16-mark essay judgement & conclusions', type: 'block' },
-      { id: 'd10-4', time: '17:30–19:30', subject: 'Geography P2', focus: 'Urban Issues & Changing Econ World review', type: 'block' }
-    ]
-  },
-  {
-    id: '2027-01-11', label: 'Mon 11 Jan', mode: 'Morning Exam + Tutor',
-    examsToday: ['09:15–10:49 Chemistry P1 (MB33)'],
-    restBanner: '3-hour post-exam rest: 10:49 → 13:50 before starting afternoon prep.',
-    sessions: [
-      { id: 'd11-1', time: '13:50–15:50', subject: 'English Literature P1', focus: 'Night-before prep for Tue 12 Jan morning', type: 'block' },
-      { id: 'd11-2', time: '16:15–18:15', subject: 'History P1 (Germany)', focus: 'Night-before prep for Tue 12 Jan afternoon', type: 'block' },
-      { id: 'd11-3', time: '19:00–20:00', subject: 'Science Tutor', focus: '1-hour live tutor lesson', type: 'tutor' }
-    ]
-  },
-  {
-    id: '2027-01-12', label: 'Tue 12 Jan', mode: 'Double Exam (2h cap)',
-    examsToday: ['09:15–11:45 English Literature P1 (ICT2)', '13:30–15:23 History P1 (625)'],
-    restBanner: '3-hour post-exam rest: 15:23 → 18:25 before starting evening prep.',
-    sessions: [
-      { id: 'd12-1', time: '18:25–20:25', subject: 'Physics P1', focus: 'Night-before prep for Wed 13 Jan', type: 'block' }
-    ]
-  },
-  {
-    id: '2027-01-13', label: 'Wed 13 Jan', mode: 'Morning Exam (4h cap)',
-    examsToday: ['09:15–10:49 Physics P1 (MB33)'],
-    restBanner: '3-hour post-exam rest: 10:49 → 13:50 before starting afternoon prep.',
-    sessions: [
-      { id: 'd13-1', time: '13:50–15:50', subject: 'Maths P2', focus: 'Night-before prep for Thu 14 Jan morning', type: 'block' },
-      { id: 'd13-2', time: '17:30–19:30', subject: 'Geography P2', focus: 'Night-before prep for Thu 14 Jan afternoon', type: 'block' }
-    ]
-  },
-  {
-    id: '2027-01-14', label: 'Thu 14 Jan', mode: 'Double Exam (2h cap)',
-    examsToday: ['09:15–11:45 Maths P2 (MB32)', '13:30–15:23 Geography P2 (ICT1)'],
-    restBanner: '3-hour post-exam rest: 15:23 → 18:25 before starting evening prep.',
-    sessions: [
-      { id: 'd14-1', time: '18:25–20:25', subject: 'Biology P2', focus: 'Night-before prep for Fri 15 Jan', type: 'block' }
-    ]
-  },
-  {
-    id: '2027-01-15', label: 'Fri 15 Jan', mode: 'Morning Exam (4h cap)',
-    examsToday: ['09:15–10:49 Biology P2 (MB32)'],
-    restBanner: '3-hour post-exam rest: 10:49 → 13:50 before starting afternoon prep.',
-    sessions: [
-      { id: 'd15-1', time: '13:50–15:50', subject: 'Chemistry P2', focus: 'Kick-off for Mon 18 Jan', type: 'block' },
-      { id: 'd15-2', time: '17:30–19:30', subject: 'History P2 (Cold War)', focus: 'Early recap (remember: no Détente)', type: 'block' }
-    ]
-  },
-  {
-    id: '2027-01-16', label: 'Sat 16 Jan', mode: 'Weekend Full Day (3 × 2h)',
-    examsToday: [], restBanner: '',
-    sessions: [
-      { id: 'd16-1', time: '10:30–12:30', subject: 'Chemistry P2', focus: 'Deep review & past paper Qs', type: 'block' },
-      { id: 'd16-2', time: '13:00–15:00', subject: 'History P2 (Cold War)', focus: 'Crises causes & consequences (16-mark)', type: 'block' },
-      { id: 'd16-3', time: '15:15–17:15', subject: 'Physics P2', focus: 'Equations & weak areas', type: 'block' }
-    ]
-  },
-  {
-    id: '2027-01-17', label: 'Sun 17 Jan', mode: 'Weekend Full Day (3 × 2h)',
-    examsToday: [], restBanner: '',
-    sessions: [
-      { id: 'd17-1', time: '10:30–12:30', subject: 'Chemistry P2', focus: 'Final consolidation for Mon 18 Jan', type: 'block' },
-      { id: 'd17-2', time: '13:00–15:00', subject: 'History P2 (Cold War)', focus: '8-mark & 16-mark timed practice', type: 'block' },
-      { id: 'd17-3', time: '15:15–17:15', subject: 'Geography P3', focus: 'Unseen fieldwork & your fieldwork notes', type: 'block' }
-    ]
-  },
-  {
-    id: '2027-01-18', label: 'Mon 18 Jan', mode: 'Morning Exam + Tutor',
-    examsToday: ['09:15–10:49 Chemistry P2 (MB33)'],
-    restBanner: '3-hour post-exam rest: 10:49 → 13:50 before starting afternoon prep.',
-    sessions: [
-      { id: 'd18-1', time: '13:50–15:50', subject: 'History P2 (Cold War)', focus: 'Night-before prep for Tue 19 Jan', type: 'block' },
-      { id: 'd18-2', time: '19:00–20:00', subject: 'Science Tutor', focus: '1-hour live tutor lesson', type: 'tutor' }
-    ]
-  },
-  {
-    id: '2027-01-19', label: 'Tue 19 Jan', mode: 'Morning Exam (4h cap)',
-    examsToday: ['09:15–10:12 History P2 (625)'],
-    restBanner: '3-hour post-exam rest: 10:12 → 13:15 before starting afternoon prep.',
-    sessions: [
-      { id: 'd19-1', time: '13:15–15:15', subject: 'Physics P2', focus: 'Night-before prep for Wed 20 Jan', type: 'block' },
-      { id: 'd19-2', time: '17:30–19:30', subject: 'Geography P3', focus: 'Fieldwork recall', type: 'block' }
-    ]
-  },
-  {
-    id: '2027-01-20', label: 'Wed 20 Jan', mode: 'Morning Exam (4h cap)',
-    examsToday: ['09:15–10:49 Physics P2 (MB33)'],
-    restBanner: '3-hour post-exam rest: 10:49 → 13:50 before starting afternoon prep.',
-    sessions: [
-      { id: 'd20-1', time: '13:50–15:50', subject: 'Geography P3', focus: 'Final prep: Unseen fieldwork & Q5 9-mark', type: 'block' }
-    ]
-  },
-  {
-    id: '2027-01-21', label: 'Thu 21 Jan', mode: 'Final Exam!',
-    examsToday: ['13:30–14:27 Geography P3 (ICT1)'],
-    restBanner: 'All mock exams complete after 14:27 — well done Molly!',
-    sessions: []
-  }
+  { id: '2026-12-28', label: 'Mon 28 Dec', mode: 'Lighter Day (3 sessions)', examsToday: [], restBanner: '', sessions: [
+    { id: 'd28-1', time: '10:30–11:30', subject: 'Science Tutor', focus: '1-hour live tutor lesson', type: 'tutor' },
+    { id: 'd28-2', time: '12:00–14:00', subject: 'Geography P1', focus: 'The Living World + Coastal Landscapes notes & 6-mark practice', type: 'block' },
+    { id: 'd28-3', time: '14:30–16:30', subject: 'English Language P1', focus: 'Reading comprehension & timed writing plan', type: 'block' }
+  ]},
+  { id: '2026-12-29', label: 'Tue 29 Dec', mode: 'Full Day (4 × 2h)', examsToday: [], restBanner: '', sessions: [
+    { id: 'd29-1', time: '10:30–12:30', subject: 'Maths P1', focus: 'Number, Fractions, Decimals & Percentages', type: 'block' },
+    { id: 'd29-2', time: '13:00–15:00', subject: 'History P1 (Germany)', focus: 'Q2 Two Effects: Weimar, Versailles & Hyperinflation', type: 'block' },
+    { id: 'd29-3', time: '15:15–17:15', subject: 'Biology P1', focus: 'Key topics recall & past paper questions', type: 'block' },
+    { id: 'd29-4', time: '17:30–19:30', subject: 'Geography P1', focus: 'River Landscapes & case study detail', type: 'block' }
+  ]},
+  { id: '2026-12-30', label: 'Wed 30 Dec', mode: 'Full Day (4 × 2h)', examsToday: [], restBanner: '', sessions: [
+    { id: 'd30-1', time: '10:30–12:30', subject: 'Chemistry P1', focus: 'Core concepts review + calculation practice', type: 'block' },
+    { id: 'd30-2', time: '13:00–15:00', subject: 'English Literature P1', focus: 'Key quotes, themes & essay structure', type: 'block' },
+    { id: 'd30-3', time: '15:15–17:15', subject: 'Maths P1', focus: 'Ratio, Proportion & Algebra foundations', type: 'block' },
+    { id: 'd30-4', time: '17:30–19:30', subject: 'Drama', focus: 'Set text & live theatre evaluation notes', type: 'block' }
+  ]},
+  { id: '2026-12-31', label: 'Thu 31 Dec', mode: 'Full Day (4 × 2h)', examsToday: [], restBanner: '', sessions: [
+    { id: 'd31-1', time: '10:30–12:30', subject: 'Physics P1', focus: 'Formulas, units & worked exam questions', type: 'block' },
+    { id: 'd31-2', time: '13:00–15:00', subject: 'History P2 (Cold War)', focus: 'Reasons for Cold War + Berlin Airlift (no Détente)', type: 'block' },
+    { id: 'd31-3', time: '15:15–17:15', subject: 'Geography P2', focus: 'Urban Issues & Challenges (9-mark practice)', type: 'block' },
+    { id: 'd31-4', time: '17:30–19:30', subject: 'English Language P1', focus: 'Language analysis & structure questions', type: 'block' }
+  ]},
+  { id: '2027-01-01', label: 'Fri 1 Jan', mode: 'Full Day (4 × 2h)', examsToday: [], restBanner: '', sessions: [
+    { id: 'd01-1', time: '10:30–12:30', subject: 'Maths P1', focus: 'Equations, Linear Graphs & Sequences', type: 'block' },
+    { id: 'd01-2', time: '13:00–15:00', subject: 'Biology P1', focus: 'Weak-topic traffic-light blitz + exam Qs', type: 'block' },
+    { id: 'd01-3', time: '15:15–17:15', subject: 'History P1 (Germany)', focus: 'Q3 16-mark essays: Hitler Chancellor & Dictatorship', type: 'block' },
+    { id: 'd01-4', time: '17:30–19:30', subject: 'Geography P1', focus: 'Timed short-tariff questions + Living World 9-mark', type: 'block' }
+  ]},
+  { id: '2027-01-02', label: 'Sat 2 Jan', mode: 'Full Day (4 × 2h)', examsToday: [], restBanner: '', sessions: [
+    { id: 'd02-1', time: '10:30–12:30', subject: 'Chemistry P1', focus: 'Past paper Qs & weak-topic review', type: 'block' },
+    { id: 'd02-2', time: '13:00–15:00', subject: 'English Literature P1', focus: 'Timed essay plan + quote recall', type: 'block' },
+    { id: 'd02-3', time: '15:15–17:15', subject: 'Physics P1', focus: 'Graph/calculation practice & exam technique', type: 'block' },
+    { id: 'd02-4', time: '17:30–19:30', subject: 'Geography P2', focus: 'Changing Economic World & Water (skip Food/Energy)', type: 'block' }
+  ]},
+  { id: '2027-01-03', label: 'Sun 3 Jan', mode: 'Full Day (4 × 2h)', examsToday: [], restBanner: '', sessions: [
+    { id: 'd03-1', time: '10:30–12:30', subject: 'Maths P1', focus: 'Angles, Polygons, Pythagoras & Trig', type: 'block' },
+    { id: 'd03-2', time: '13:00–15:00', subject: 'Drama', focus: 'Past paper timed response practice', type: 'block' },
+    { id: 'd03-3', time: '15:15–17:15', subject: 'History P2 (Cold War)', focus: '1950s & 1960s Crises: Hungary, Berlin, Cuba, Prague', type: 'block' },
+    { id: 'd03-4', time: '17:30–19:30', subject: 'English Language P1', focus: 'Full timed paper walkthrough', type: 'block' }
+  ]},
+  { id: '2027-01-04', label: 'Mon 4 Jan', mode: 'Full Day (4 × 2h)', examsToday: [], restBanner: '', sessions: [
+    { id: 'd04-1', time: '10:30–12:30', subject: 'Geography P1', focus: 'Case studies drill + avoid Q5 Glaciation reminder', type: 'block' },
+    { id: 'd04-2', time: '13:00–15:00', subject: 'Maths P1', focus: 'Area, Volume, Transformations & Probability', type: 'block' },
+    { id: 'd04-3', time: '15:15–17:15', subject: 'Biology P1', focus: 'Final consolidation before Friday mock', type: 'block' },
+    { id: 'd04-4', time: '17:30–19:30', subject: 'English Language P1', focus: 'Timed writing section polish', type: 'block' }
+  ]},
+  { id: '2027-01-05', label: 'Tue 5 Jan', mode: 'Pre-Exam Day + Tutor', examsToday: [], restBanner: 'Target tomorrow: Wed 6 Jan — English Language P1 & Geography P1', sessions: [
+    { id: 'd05-1', time: '11:00–12:00', subject: 'Science Tutor', focus: '1-hour live tutor lesson', type: 'tutor' },
+    { id: 'd05-2', time: '12:30–14:30', subject: 'English Language P1', focus: 'Night-before prep: timing, checklists & quick practice', type: 'block' },
+    { id: 'd05-3', time: '15:00–17:00', subject: 'Geography P1', focus: 'Night-before prep: case studies & Top Tips review', type: 'block' }
+  ]},
+  { id: '2027-01-06', label: 'Wed 6 Jan', mode: 'Double Exam (2h cap)', examsToday: ['09:15–11:08 English Language P1 (ICT2)', '13:30–14:45 Geography P1 (ICT1)'], restBanner: '3-hour post-exam rest: 14:45 → 17:45 before starting evening prep.', sessions: [
+    { id: 'd06-1', time: '17:45–19:45', subject: 'Maths P1', focus: 'Night-before prep for Thu 7 Jan Maths P1', type: 'block' }
+  ]},
+  { id: '2027-01-07', label: 'Thu 7 Jan', mode: 'Morning Exam (4h cap)', examsToday: ['09:15–11:45 Maths P1 (MB33)'], restBanner: '3-hour post-exam rest: 11:45 → 14:45 before starting afternoon prep.', sessions: [
+    { id: 'd07-1', time: '14:45–16:45', subject: 'Biology P1', focus: 'Prep for Fri 8 Jan morning exam', type: 'block' },
+    { id: 'd07-2', time: '18:00–20:00', subject: 'Drama', focus: 'Prep for Fri 8 Jan afternoon exam', type: 'block' }
+  ]},
+  { id: '2027-01-08', label: 'Fri 8 Jan', mode: 'Double Exam (2h cap)', examsToday: ['09:15–10:49 Biology P1 (MB32)', '13:30–15:23 Drama (ICT1)'], restBanner: '3-hour post-exam rest: 15:23 → 18:25. Light prep only.', sessions: [
+    { id: 'd08-1', time: '18:25–20:25', subject: 'Chemistry P1', focus: 'Light kick-off for Mon 11 Jan', type: 'block' }
+  ]},
+  { id: '2027-01-09', label: 'Sat 9 Jan', mode: 'Weekend Full Day (4 × 2h)', examsToday: [], restBanner: '', sessions: [
+    { id: 'd09-1', time: '10:30–12:30', subject: 'Chemistry P1', focus: 'Core topics + past paper practice', type: 'block' },
+    { id: 'd09-2', time: '13:00–15:00', subject: 'English Literature P1', focus: 'Essay plans & quotes for Tue 12 Jan', type: 'block' },
+    { id: 'd09-3', time: '15:15–17:15', subject: 'History P1 (Germany)', focus: 'Q1/Q2/Q3 past question drills', type: 'block' },
+    { id: 'd09-4', time: '17:30–19:30', subject: 'Physics P1', focus: 'Formulas & exam questions for Wed 13 Jan', type: 'block' }
+  ]},
+  { id: '2027-01-10', label: 'Sun 10 Jan', mode: 'Weekend Full Day (4 × 2h)', examsToday: [], restBanner: '', sessions: [
+    { id: 'd10-1', time: '10:30–12:30', subject: 'Chemistry P1', focus: 'Final consolidation for Mon 11 Jan', type: 'block' },
+    { id: 'd10-2', time: '13:00–15:00', subject: 'English Literature P1', focus: 'Timed paragraph practice', type: 'block' },
+    { id: 'd10-3', time: '15:15–17:15', subject: 'History P1 (Germany)', focus: '16-mark essay judgement & conclusions', type: 'block' },
+    { id: 'd10-4', time: '17:30–19:30', subject: 'Geography P2', focus: 'Urban Issues & Changing Econ World review', type: 'block' }
+  ]},
+  { id: '2027-01-11', label: 'Mon 11 Jan', mode: 'Morning Exam + Tutor', examsToday: ['09:15–10:49 Chemistry P1 (MB33)'], restBanner: '3-hour post-exam rest: 10:49 → 13:50 before starting afternoon prep.', sessions: [
+    { id: 'd11-1', time: '13:50–15:50', subject: 'English Literature P1', focus: 'Night-before prep for Tue 12 Jan morning', type: 'block' },
+    { id: 'd11-2', time: '16:15–18:15', subject: 'History P1 (Germany)', focus: 'Night-before prep for Tue 12 Jan afternoon', type: 'block' },
+    { id: 'd11-3', time: '19:00–20:00', subject: 'Science Tutor', focus: '1-hour live tutor lesson', type: 'tutor' }
+  ]},
+  { id: '2027-01-12', label: 'Tue 12 Jan', mode: 'Double Exam (2h cap)', examsToday: ['09:15–11:45 English Literature P1 (ICT2)', '13:30–15:23 History P1 (625)'], restBanner: '3-hour post-exam rest: 15:23 → 18:25 before starting evening prep.', sessions: [
+    { id: 'd12-1', time: '18:25–20:25', subject: 'Physics P1', focus: 'Night-before prep for Wed 13 Jan', type: 'block' }
+  ]},
+  { id: '2027-01-13', label: 'Wed 13 Jan', mode: 'Morning Exam (4h cap)', examsToday: ['09:15–10:49 Physics P1 (MB33)'], restBanner: '3-hour post-exam rest: 10:49 → 13:50 before starting afternoon prep.', sessions: [
+    { id: 'd13-1', time: '13:50–15:50', subject: 'Maths P2', focus: 'Night-before prep for Thu 14 Jan morning', type: 'block' },
+    { id: 'd13-2', time: '17:30–19:30', subject: 'Geography P2', focus: 'Night-before prep for Thu 14 Jan afternoon', type: 'block' }
+  ]},
+  { id: '2027-01-14', label: 'Thu 14 Jan', mode: 'Double Exam (2h cap)', examsToday: ['09:15–11:45 Maths P2 (MB32)', '13:30–15:23 Geography P2 (ICT1)'], restBanner: '3-hour post-exam rest: 15:23 → 18:25 before starting evening prep.', sessions: [
+    { id: 'd14-1', time: '18:25–20:25', subject: 'Biology P2', focus: 'Night-before prep for Fri 15 Jan', type: 'block' }
+  ]},
+  { id: '2027-01-15', label: 'Fri 15 Jan', mode: 'Morning Exam (4h cap)', examsToday: ['09:15–10:49 Biology P2 (MB32)'], restBanner: '3-hour post-exam rest: 10:49 → 13:50 before starting afternoon prep.', sessions: [
+    { id: 'd15-1', time: '13:50–15:50', subject: 'Chemistry P2', focus: 'Kick-off for Mon 18 Jan', type: 'block' },
+    { id: 'd15-2', time: '17:30–19:30', subject: 'History P2 (Cold War)', focus: 'Early recap (remember: no Détente)', type: 'block' }
+  ]},
+  { id: '2027-01-16', label: 'Sat 16 Jan', mode: 'Weekend Full Day (3 × 2h)', examsToday: [], restBanner: '', sessions: [
+    { id: 'd16-1', time: '10:30–12:30', subject: 'Chemistry P2', focus: 'Deep review & past paper Qs', type: 'block' },
+    { id: 'd16-2', time: '13:00–15:00', subject: 'History P2 (Cold War)', focus: 'Crises causes & consequences (16-mark)', type: 'block' },
+    { id: 'd16-3', time: '15:15–17:15', subject: 'Physics P2', focus: 'Equations & weak areas', type: 'block' }
+  ]},
+  { id: '2027-01-17', label: 'Sun 17 Jan', mode: 'Weekend Full Day (3 × 2h)', examsToday: [], restBanner: '', sessions: [
+    { id: 'd17-1', time: '10:30–12:30', subject: 'Chemistry P2', focus: 'Final consolidation for Mon 18 Jan', type: 'block' },
+    { id: 'd17-2', time: '13:00–15:00', subject: 'History P2 (Cold War)', focus: '8-mark & 16-mark timed practice', type: 'block' },
+    { id: 'd17-3', time: '15:15–17:15', subject: 'Geography P3', focus: 'Unseen fieldwork & your fieldwork notes', type: 'block' }
+  ]},
+  { id: '2027-01-18', label: 'Mon 18 Jan', mode: 'Morning Exam + Tutor', examsToday: ['09:15–10:49 Chemistry P2 (MB33)'], restBanner: '3-hour post-exam rest: 10:49 → 13:50 before starting afternoon prep.', sessions: [
+    { id: 'd18-1', time: '13:50–15:50', subject: 'History P2 (Cold War)', focus: 'Night-before prep for Tue 19 Jan', type: 'block' },
+    { id: 'd18-2', time: '19:00–20:00', subject: 'Science Tutor', focus: '1-hour live tutor lesson', type: 'tutor' }
+  ]},
+  { id: '2027-01-19', label: 'Tue 19 Jan', mode: 'Morning Exam (4h cap)', examsToday: ['09:15–10:12 History P2 (625)'], restBanner: '3-hour post-exam rest: 10:12 → 13:15 before starting afternoon prep.', sessions: [
+    { id: 'd19-1', time: '13:15–15:15', subject: 'Physics P2', focus: 'Night-before prep for Wed 20 Jan', type: 'block' },
+    { id: 'd19-2', time: '17:30–19:30', subject: 'Geography P3', focus: 'Fieldwork recall', type: 'block' }
+  ]},
+  { id: '2027-01-20', label: 'Wed 20 Jan', mode: 'Morning Exam (4h cap)', examsToday: ['09:15–10:49 Physics P2 (MB33)'], restBanner: '3-hour post-exam rest: 10:49 → 13:50 before starting afternoon prep.', sessions: [
+    { id: 'd20-1', time: '13:50–15:50', subject: 'Geography P3', focus: 'Final prep: Unseen fieldwork & Q5 9-mark', type: 'block' }
+  ]},
+  { id: '2027-01-21', label: 'Thu 21 Jan', mode: 'Final Exam!', examsToday: ['13:30–14:27 Geography P3 (ICT1)'], restBanner: 'All mock exams complete after 14:27 — well done Molly!', sessions: [] }
 ];
 
 const CHECKLISTS = {
@@ -751,47 +697,36 @@ const CHECKLISTS = {
       'Cold War 4: Prague Spring (1968) & Brezhnev Doctrine'
     ]
   },
-  'English': {
-    topics: [
-      'English Language P1: Reading comprehension & inference',
-      'English Language P1: Language & structure analysis',
-      'English Language P1: Extended writing planning & timing',
-      'English Literature P1: Key quotes & character arcs',
-      'English Literature P1: Major themes & context',
-      'English Literature P1: Essay structure & timed paragraphs'
-    ]
-  },
-  'Sciences': {
-    topics: [
-      'Biology P1: Key concepts & exam question practice',
-      'Biology P2: Key concepts & exam question practice',
-      'Chemistry P1: Equations, calculations & past Qs',
-      'Chemistry P2: Key topics & weak-area blitz',
-      'Physics P1: Formula recall & units check',
-      'Physics P2: Calculations, graphs & past Qs'
-    ]
-  },
-  'Drama': {
-    topics: [
-      'Set text key scenes, staging & design choices',
-      'Character interpretation & performance skills',
-      'Live theatre evaluation notes & essay structure'
-    ]
-  }
+  'English': { topics: [
+    'English Language P1: Reading comprehension & inference',
+    'English Language P1: Language & structure analysis',
+    'English Language P1: Extended writing planning & timing',
+    'English Literature P1: Key quotes & character arcs',
+    'English Literature P1: Major themes & context',
+    'English Literature P1: Essay structure & timed paragraphs'
+  ]},
+  'Sciences': { topics: [
+    'Biology P1: Key concepts & exam question practice',
+    'Biology P2: Key concepts & exam question practice',
+    'Chemistry P1: Equations, calculations & past Qs',
+    'Chemistry P2: Key topics & weak-area blitz',
+    'Physics P1: Formula recall & units check',
+    'Physics P2: Calculations, graphs & past Qs'
+  ]},
+  'Drama': { topics: [
+    'Set text key scenes, staging & design choices',
+    'Character interpretation & performance skills',
+    'Live theatre evaluation notes & essay structure'
+  ]}
 };
 
 const DEFAULT_STATE = {
   selectedDay: '2026-12-28',
   selectedSubject: 'Geography',
-  coins: 0,
-  lifetimeCoins: 0,
-  streak: 0,
-  awardedStreak3: false,
-  awardedStreak7: false,
-  completedHalves: {},
-  fullDayBonusAwarded: {},
-  topicStatus: {},
-  greenEverAwarded: {},
+  coins: 0, lifetimeCoins: 0, streak: 0,
+  awardedStreak3: false, awardedStreak7: false,
+  completedHalves: {}, fullDayBonusAwarded: {},
+  topicStatus: {}, greenEverAwarded: {},
   rewards: [
     { id: 'r1', name: 'Treat / Coffee run', cost: 40 },
     { id: 'r2', name: 'Takeaway night choice', cost: 100 },
@@ -801,7 +736,6 @@ const DEFAULT_STATE = {
 };
 
 let state = loadState();
-
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -809,84 +743,64 @@ function loadState() {
   } catch (e) {}
   return JSON.parse(JSON.stringify(DEFAULT_STATE));
 }
-
-function saveState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  updateHeader();
+function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); updateHeader(); }
+function addCoins(n) { state.coins += n; state.lifetimeCoins += n; saveState(); }
+function subjectClass(sub) {
+  const s = sub.toLowerCase();
+  if (s.includes('geo')) return 'sub-geo';
+  if (s.includes('math')) return 'sub-maths';
+  if (s.includes('hist')) return 'sub-hist';
+  if (s.includes('eng')) return 'sub-eng';
+  if (s.includes('drama')) return 'sub-drama';
+  return 'sub-sci';
 }
-
-function addCoins(amount) {
-  state.coins += amount;
-  state.lifetimeCoins += amount;
-  saveState();
-}
-
 function updateHeader() {
   document.getElementById('coinBalance').textContent = state.coins;
   document.getElementById('gbpValue').textContent = '£' + (state.coins * 0.10).toFixed(2);
   document.getElementById('lifetimeCoins').textContent = state.lifetimeCoins;
   document.getElementById('lifetimeGbp').textContent = '£' + (state.lifetimeCoins * 0.10).toFixed(2);
   document.getElementById('streakCount').textContent = state.streak;
-  const greens = Object.values(state.topicStatus).filter(v => v === 'g').length;
-  document.getElementById('greenCount').textContent = greens;
+  document.getElementById('greenCount').textContent = Object.values(state.topicStatus).filter(v => v === 'g').length;
 }
-
 function switchTab(tab, btn) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
   document.getElementById('tab-' + tab).classList.add('active');
   btn.classList.add('active');
 }
-
 function isSessionDone(s) {
   if (s.type === 'tutor') return !!state.completedHalves[s.id];
   return !!state.completedHalves[s.id + '-1'] && !!state.completedHalves[s.id + '-2'];
 }
-
-function isDayDone(day) {
-  return day.sessions.length > 0 && day.sessions.every(isSessionDone);
-}
-
+function isDayDone(d) { return d.sessions.length > 0 && d.sessions.every(isSessionDone); }
 function recomputeStreak() {
   let streak = 0;
-  for (const d of SCHEDULE) {
-    if (isDayDone(d)) streak++;
-    else if (d.sessions.length > 0) break;
-  }
+  for (const d of SCHEDULE) { if (isDayDone(d)) streak++; else if (d.sessions.length > 0) break; }
   state.streak = streak;
   if (streak >= 3 && !state.awardedStreak3) { state.awardedStreak3 = true; addCoins(30); fireConfetti(); }
   if (streak >= 7 && !state.awardedStreak7) { state.awardedStreak7 = true; addCoins(50); fireConfetti(); }
 }
-
 function toggleHalf(sessionId, half) {
   const key = half ? `${sessionId}-${half}` : sessionId;
   const was = !!state.completedHalves[key];
   state.completedHalves[key] = !was;
-  if (!was) {
-    addCoins(10);
-    fireConfetti(14);
-  } else {
-    state.coins = Math.max(0, state.coins - 10);
-    state.lifetimeCoins = Math.max(0, state.lifetimeCoins - 10);
-  }
+  if (!was) { addCoins(10); fireConfetti(14); }
+  else { state.coins = Math.max(0, state.coins - 10); state.lifetimeCoins = Math.max(0, state.lifetimeCoins - 10); }
   const day = SCHEDULE.find(d => d.sessions.some(s => s.id === sessionId));
   if (day && isDayDone(day) && !state.fullDayBonusAwarded[day.id]) {
-    state.fullDayBonusAwarded[day.id] = true;
-    addCoins(20);
-    fireConfetti(40);
+    state.fullDayBonusAwarded[day.id] = true; addCoins(20); fireConfetti(40);
   }
-  recomputeStreak();
-  saveState();
-  renderPlan();
+  recomputeStreak(); saveState(); renderPlan();
 }
-
 function renderPlan() {
-  const pills = document.getElementById('dayPills');
-  pills.innerHTML = SCHEDULE.map(d => {
+  document.getElementById('dayPills').innerHTML = SCHEDULE.map(d => {
     const cls = ['day-pill'];
+    if (d.examsToday.length) cls.push('exam-day');
+    if (d.sessions.some(s => s.type === 'tutor')) cls.push('tutor-day');
     if (d.id === state.selectedDay) cls.push('active');
     if (isDayDone(d)) cls.push('all-done');
-    return `<button class="${cls.join(' ')}" onclick="selectDay('${d.id}')">${d.label}</button>`;
+    const dots = `${d.examsToday.length ? '<span class="dot exam" title="Exam day"></span>' : ''}${d.sessions.some(s => s.type === 'tutor') ? '<span class="dot tutor" title="Science Tutor"></span>' : ''}`;
+    return `<button class="${cls.join(' ')}" onclick="selectDay('${d.id}')">${d.label}${dots}</button>`;
   }).join('');
 
   const day = SCHEDULE.find(d => d.id === state.selectedDay) || SCHEDULE[0];
@@ -899,16 +813,17 @@ function renderPlan() {
         <h2 class="day-title">${day.label}</h2>
         <div class="muted">${day.mode}</div>
       </div>
-      <span class="badge ${isDayDone(day) ? 'done' : 'full'}">${doneCount}/${day.sessions.length} done</span>
+      <span class="badge ${isDayDone(day) ? 'done' : (day.examsToday.length ? 'exam' : 'full')}">${doneCount}/${day.sessions.length} done</span>
     </div>
     <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>`;
 
   if (day.examsToday.length) {
-    html += `<div class="exam-strip"><strong>Exams today:</strong> ${day.examsToday.join(' • ')}</div>`;
+    html += `<div class="exam-banner">
+      <div class="exam-banner-title">Exams Today</div>
+      ${day.examsToday.map(e => `<span class="exam-chip">${e}</span>`).join('')}
+    </div>`;
   }
-  if (day.restBanner) {
-    html += `<div class="rest-banner">${day.restBanner}</div>`;
-  }
+  if (day.restBanner) html += `<div class="rest-banner">${day.restBanner}</div>`;
 
   if (!day.sessions.length) {
     html += `<p class="muted" style="margin:12px 0 0;">No revision sessions scheduled — enjoy finishing your mocks!</p>`;
@@ -917,9 +832,9 @@ function renderPlan() {
     for (const s of day.sessions) {
       const done = isSessionDone(s);
       if (s.type === 'tutor') {
-        html += `<div class="session-card ${done ? 'completed' : ''}">
+        html += `<div class="session-card sub-sci ${done ? 'completed' : ''}">
           <div>
-            <div class="session-meta">${s.time} • <span class="badge tutor">Science Tutor • +10 coins</span></div>
+            <div class="session-meta">${s.time} <span class="badge tutor">Science Tutor • +10 coins</span></div>
             <div class="session-subject">${s.subject}</div>
             <div class="session-focus">${s.focus}</div>
           </div>
@@ -931,7 +846,7 @@ function renderPlan() {
       } else {
         const h1 = !!state.completedHalves[s.id + '-1'];
         const h2 = !!state.completedHalves[s.id + '-2'];
-        html += `<div class="session-card ${done ? 'completed' : ''}">
+        html += `<div class="session-card ${subjectClass(s.subject)} ${done ? 'completed' : ''}">
           <div>
             <div class="session-meta">${s.time} • 50m Learn / 20m Break / 50m Practice • +20 coins</div>
             <div class="session-subject">${s.subject}</div>
@@ -950,13 +865,7 @@ function renderPlan() {
   html += `</div>`;
   document.getElementById('dayContainer').innerHTML = html;
 }
-
-function selectDay(id) {
-  state.selectedDay = id;
-  saveState();
-  renderPlan();
-}
-
+function selectDay(id) { state.selectedDay = id; saveState(); renderPlan(); }
 function renderExams() {
   document.getElementById('examGrid').innerHTML = EXAMS.map(e => `
     <div class="card exam-card" style="margin-bottom:0">
@@ -964,16 +873,11 @@ function renderExams() {
       <h4>${e.subject}</h4>
       <p>Room: <strong>${e.room}</strong></p>
       <p>${e.cap}</p>
-    </div>
-  `).join('');
+    </div>`).join('');
 }
-
 function renderChecklists() {
-  const subjects = Object.keys(CHECKLISTS);
-  document.getElementById('subjectFilter').innerHTML = subjects.map(sub =>
-    `<button class="${sub === state.selectedSubject ? 'primary' : ''}" onclick="selectSubject('${sub}')">${sub}</button>`
-  ).join('');
-
+  document.getElementById('subjectFilter').innerHTML = Object.keys(CHECKLISTS).map(sub =>
+    `<button class="${sub === state.selectedSubject ? 'primary' : ''}" onclick="selectSubject('${sub}')">${sub}</button>`).join('');
   const data = CHECKLISTS[state.selectedSubject];
   let html = `<div class="card">`;
   if (data.tip) html += `<div class="tip-box">${data.tip}</div>`;
@@ -981,61 +885,36 @@ function renderChecklists() {
   html += data.topics.map((t, i) => {
     const key = `${state.selectedSubject}|${i}`;
     const st = state.topicStatus[key] || '';
-    return `<div class="topic-row">
-      <span>${t}</span>
+    return `<div class="topic-row"><span>${t}</span>
       <div class="rag-btns">
         <button class="rag-btn r ${st==='r'?'selected':''}" onclick="setTopic('${key}','r')">Red</button>
         <button class="rag-btn a ${st==='a'?'selected':''}" onclick="setTopic('${key}','a')">Amber</button>
         <button class="rag-btn g ${st==='g'?'selected':''}" onclick="setTopic('${key}','g')">Green</button>
-      </div>
-    </div>`;
+      </div></div>`;
   }).join('');
-  html += `</div>`;
-  document.getElementById('checklistContainer').innerHTML = html;
+  document.getElementById('checklistContainer').innerHTML = html + `</div>`;
 }
-
-function selectSubject(sub) {
-  state.selectedSubject = sub;
-  saveState();
-  renderChecklists();
-}
-
+function selectSubject(sub) { state.selectedSubject = sub; saveState(); renderChecklists(); }
 function setTopic(key, val) {
   state.topicStatus[key] = val;
-  if (val === 'g' && !state.greenEverAwarded[key]) {
-    state.greenEverAwarded[key] = true;
-    addCoins(5);
-    fireConfetti(16);
-  }
-  saveState();
-  renderChecklists();
+  if (val === 'g' && !state.greenEverAwarded[key]) { state.greenEverAwarded[key] = true; addCoins(5); fireConfetti(16); }
+  saveState(); renderChecklists();
 }
-
 function renderRewards() {
   document.getElementById('rewardList').innerHTML = state.rewards.map(r => `
     <div class="reward-row">
-      <div>
-        <strong>${r.name}</strong>
-        <div class="muted">${r.cost} coins (£${(r.cost*0.1).toFixed(2)})</div>
-      </div>
+      <div><strong>${r.name}</strong><div class="muted">${r.cost} coins (£${(r.cost*0.1).toFixed(2)})</div></div>
       <div style="display:flex; gap:6px;">
         <button class="small ${state.coins >= r.cost ? 'primary' : ''}" ${state.coins < r.cost ? 'disabled' : ''} onclick="redeemReward('${r.id}')">Redeem</button>
         <button class="small danger" onclick="deleteReward('${r.id}')">×</button>
       </div>
-    </div>
-  `).join('');
+    </div>`).join('');
 }
-
 function redeemReward(id) {
   const r = state.rewards.find(x => x.id === id);
   if (!r || state.coins < r.cost) return;
-  state.coins -= r.cost;
-  saveState();
-  renderRewards();
-  fireConfetti(35);
-  alert(`Redeemed: ${r.name}!`);
+  state.coins -= r.cost; saveState(); renderRewards(); fireConfetti(35); alert(`Redeemed: ${r.name}!`);
 }
-
 function addReward() {
   const name = document.getElementById('newRewardName').value.trim();
   const cost = parseInt(document.getElementById('newRewardCost').value, 10);
@@ -1043,23 +922,11 @@ function addReward() {
   state.rewards.push({ id: 'r' + Date.now(), name, cost });
   document.getElementById('newRewardName').value = '';
   document.getElementById('newRewardCost').value = '';
-  saveState();
-  renderRewards();
+  saveState(); renderRewards();
 }
+function deleteReward(id) { state.rewards = state.rewards.filter(r => r.id !== id); saveState(); renderRewards(); }
 
-function deleteReward(id) {
-  state.rewards = state.rewards.filter(r => r.id !== id);
-  saveState();
-  renderRewards();
-}
-
-let timerInterval = null;
-let timerSeconds = 3000;
-let timerRunning = false;
-let timerSessionId = null;
-let timerPhases = [];
-let timerPhaseIdx = 0;
-
+let timerInterval = null, timerSeconds = 3000, timerRunning = false, timerSessionId = null, timerPhases = [], timerPhaseIdx = 0;
 function openTimer(sessionId, type) {
   timerSessionId = sessionId;
   const s = SCHEDULE.flatMap(d => d.sessions).find(x => x.id === sessionId);
@@ -1067,108 +934,59 @@ function openTimer(sessionId, type) {
   document.getElementById('timerSubtitle').textContent = s ? s.focus : '';
   timerPhases = type === 'tutor'
     ? [{ label: 'Science Tutor Lesson (60m)', secs: 3600 }]
-    : [
-        { label: 'Part 1: Learn (50m)', secs: 3000 },
-        { label: 'Break (20m)', secs: 1200 },
-        { label: 'Part 2: Practice (50m)', secs: 3000 }
-      ];
-  timerPhaseIdx = 0;
-  stopTimer();
-  loadPhase();
-  openModal('timerModal');
+    : [{ label: 'Part 1: Learn (50m)', secs: 3000 }, { label: 'Break (20m)', secs: 1200 }, { label: 'Part 2: Practice (50m)', secs: 3000 }];
+  timerPhaseIdx = 0; stopTimer(); loadPhase(); openModal('timerModal');
 }
-
 function loadPhase() {
   const p = timerPhases[timerPhaseIdx];
   document.getElementById('timerPhaseBadge').textContent = p.label;
-  timerSeconds = p.secs;
-  updateTimerDisplay();
+  timerSeconds = p.secs; updateTimerDisplay();
 }
-
 function updateTimerDisplay() {
   const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
   const s = String(timerSeconds % 60).padStart(2, '0');
   document.getElementById('timerDisplay').textContent = `${m}:${s}`;
 }
-
 function toggleTimer() {
   if (timerRunning) { stopTimer(); return; }
   timerRunning = true;
   document.getElementById('timerToggleBtn').textContent = 'Pause';
-  timerInterval = setInterval(() => {
-    timerSeconds--;
-    if (timerSeconds <= 0) {
-      skipPhase();
-    } else {
-      updateTimerDisplay();
-    }
-  }, 1000);
+  timerInterval = setInterval(() => { timerSeconds--; if (timerSeconds <= 0) skipPhase(); else updateTimerDisplay(); }, 1000);
 }
-
-function stopTimer() {
-  timerRunning = false;
-  clearInterval(timerInterval);
-  document.getElementById('timerToggleBtn').textContent = 'Start';
-}
-
+function stopTimer() { timerRunning = false; clearInterval(timerInterval); document.getElementById('timerToggleBtn').textContent = 'Start'; }
 function skipPhase() {
   stopTimer();
-  if (timerPhaseIdx < timerPhases.length - 1) {
-    timerPhaseIdx++;
-    loadPhase();
-    fireConfetti(12);
-  } else {
-    completeFromTimer();
-  }
+  if (timerPhaseIdx < timerPhases.length - 1) { timerPhaseIdx++; loadPhase(); fireConfetti(12); }
+  else completeFromTimer();
 }
-
-function resetTimer() {
-  stopTimer();
-  loadPhase();
-}
-
+function resetTimer() { stopTimer(); loadPhase(); }
 function completeFromTimer() {
   stopTimer();
   if (timerSessionId) {
     const s = SCHEDULE.flatMap(d => d.sessions).find(x => x.id === timerSessionId);
-    if (s && s.type === 'tutor') {
-      if (!state.completedHalves[s.id]) toggleHalf(s.id, 0);
-    } else if (s) {
+    if (s && s.type === 'tutor') { if (!state.completedHalves[s.id]) toggleHalf(s.id, 0); }
+    else if (s) {
       if (!state.completedHalves[s.id + '-1']) toggleHalf(s.id, 1);
       if (!state.completedHalves[s.id + '-2']) toggleHalf(s.id, 2);
     }
   }
   closeModal('timerModal');
 }
-
 function openModal(id) { document.getElementById(id).classList.add('open'); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
 function exportData() {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'molly-revision-progress.json';
-  a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'molly-revision-progress.json'; a.click();
 }
-
 function importData(e) {
-  const file = e.target.files[0];
-  if (!file) return;
+  const file = e.target.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = ev => {
-    try {
-      state = Object.assign({}, DEFAULT_STATE, JSON.parse(ev.target.result));
-      saveState();
-      renderAll();
-      alert('Progress imported!');
-    } catch {
-      alert('Invalid JSON file.');
-    }
+    try { state = Object.assign({}, DEFAULT_STATE, JSON.parse(ev.target.result)); saveState(); renderAll(); alert('Progress imported!'); }
+    catch { alert('Invalid JSON file.'); }
   };
   reader.readAsText(file);
 }
-
 function fireConfetti(count = 24) {
   const colors = ['#38bdf8', '#22c55e', '#facc15', '#818cf8', '#f472b6'];
   for (let i = 0; i < count; i++) {
@@ -1181,15 +999,7 @@ function fireConfetti(count = 24) {
     setTimeout(() => el.remove(), 3000);
   }
 }
-
-function renderAll() {
-  updateHeader();
-  renderPlan();
-  renderExams();
-  renderChecklists();
-  renderRewards();
-}
-
+function renderAll() { updateHeader(); renderPlan(); renderExams(); renderChecklists(); renderRewards(); }
 renderAll();
 </script>
 </body>
